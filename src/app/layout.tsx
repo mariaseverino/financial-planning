@@ -41,7 +41,7 @@ function SafeView({
     children: React.ReactNode;
 }>) {
     return (
-        <main className="lg:pl-106 px-5 md:px-12 lg:pr-26 pt-30 bg-[#101010] min-h-screen">
+        <main className="lg:pl-106 px-5 md:px-12 lg:pr-26 pt-30 pb-5 bg-[#101010] min-h-screen">
             {children}
         </main>
     );

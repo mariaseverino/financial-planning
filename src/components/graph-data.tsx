@@ -3,12 +3,16 @@ import { ChartRadial } from './chart-radial';
 export default function GraphData({
     percentage,
     label,
+    className,
 }: {
     percentage: number;
     label: string;
+    className?: string;
 }) {
     return (
-        <div className="flex items-center pl-5 py-8 gap-4 bg-[#262626] rounded-4xl">
+        <div
+            className={`flex items-center py-8 gap-4 bg-[#262626] rounded-4xl justify-center lg:justify-start lg:pl-5 ${className}`}
+        >
             <div className="relative w-[110px] h-[110px]">
                 <ChartRadial
                     percentage={percentage}

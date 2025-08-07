@@ -4,6 +4,7 @@ import {
     ClockFading,
     LayoutDashboard,
     MoreHorizontal,
+    PanelLeft,
     TrendingUp,
     User,
     UserPlus,
@@ -14,76 +15,99 @@ import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 
 export default function Sidebar() {
+    const [isOpen, setIsOpen] = useState(false);
+
     return (
-        <aside className="fixed h-screen w-80 md:flex flex-col border-r border-[#444444] py-6 justify-between px-4 bg-[#101010] hidden">
-            <div className="w-full gap-10 flex flex-col items-center px-5">
-                <div>
-                    <Image
-                        className="mt-8"
-                        src="/logo.svg"
-                        alt="Logo"
-                        width={143}
-                        height={32}
-                        priority
-                    />
-                </div>
-                <nav className="flex-1 space-y-2 text-base py-4 flex flex-col items-start w-full">
-                    <NavSelect
-                        icon={<User className="size-5" />}
-                        label="Clientes"
-                        baseHref="/clientes"
-                        items={[
-                            {
-                                label: 'Dashboard',
-                                href: '/clientes/dashboard',
-                                icon: <LayoutDashboard className="size-5" />,
-                            },
-                            {
-                                label: 'Projeção',
-                                href: '/clientes/projecao',
-                                icon: <TrendingUp className="size-5" />,
-                            },
-                            {
-                                label: 'Histórico',
-                                href: '/clientes/historico',
-                                icon: <ClockFading className="size-5" />,
-                            },
-                        ]}
-                    />
-
-                    <NavSelect
-                        icon={<UserPlus className="size-5" />}
-                        label="Prospects"
-                        baseHref="/prospects"
-                        items={[]}
-                    />
-                </nav>
-            </div>
-
-            <div
-                className="flex items-center gap-3 px-4 py-4 rounded-xl bg-gradient-to-r from-[#F6F6F6]/50 via-[#E49F8C]/50 to-[#CF330A]/50 justify-between "
-                style={{ padding: '1px' }}
+        <>
+            <button
+                className="lg:hidden fixed top-8 left-5 z-50 md:left-12"
+                onClick={() => setIsOpen(true)}
             >
-                <div className="flex items-center gap-3 rounded-xl bg-[#101010]/90 w-full px-4 py-4 justify-between">
-                    <div className="flex gap-3">
-                        <div className="bg-[#D97263] text-white rounded-lg w-10 h-10 flex items-center justify-center font-semibold">
-                            PA
-                        </div>
-                        <div className="flex flex-col md:hidden lg:flex">
-                            <span className="font-medium text-[#FFFFFF]">
-                                Paulo Alberto
-                            </span>
-                            <span className="text-xs text-[#6D6D6D]">
-                                p.alberto@gmail.com
-                            </span>
-                        </div>
+                <PanelLeft size={25} className="text-white" />
+            </button>
+
+            {isOpen && (
+                <div
+                    className="fixed inset-0 bg-black/40 z-40 lg:hidden"
+                    onClick={() => setIsOpen(false)}
+                />
+            )}
+            <aside
+                className={`fixed h-screen w-80 flex flex-col border-r border-[#444444] py-6 justify-between px-4 bg-[#101010] z-50 transform transition-transform duration-300 ${
+                    isOpen ? 'translate-x-0' : '-translate-x-full'
+                } lg:translate-x-0`}
+            >
+                <div className="w-full gap-10 flex flex-col items-center px-5">
+                    <div>
+                        <Image
+                            className="mt-8"
+                            src="/logo.svg"
+                            alt="Logo"
+                            width={143}
+                            height={32}
+                            priority
+                        />
                     </div>
-                    <button>
-                        <MoreHorizontal className="text-[#6D6D6D] cursor-pointer" />
-                    </button>
+                    <nav className="flex-1 space-y-2 text-base py-4 flex flex-col items-start w-full">
+                        <NavSelect
+                            icon={<User className="size-5" />}
+                            label="Clientes"
+                            baseHref="/clientes"
+                            items={[
+                                {
+                                    label: 'Dashboard',
+                                    href: '/clientes/dashboard',
+                                    icon: (
+                                        <LayoutDashboard className="size-5" />
+                                    ),
+                                },
+                                {
+                                    label: 'Projeção',
+                                    href: '/clientes/projecao',
+                                    icon: <TrendingUp className="size-5" />,
+                                },
+                                {
+                                    label: 'Histórico',
+                                    href: '/clientes/historico',
+                                    icon: <ClockFading className="size-5" />,
+                                },
+                            ]}
+                        />
+
+                        <NavSelect
+                            icon={<UserPlus className="size-5" />}
+                            label="Prospects"
+                            baseHref="/prospects"
+                            items={[]}
+                        />
+                    </nav>
                 </div>
-            </div>
-        </aside>
+
+                <div
+                    className="flex items-center gap-3 px-4 py-4 rounded-xl bg-gradient-to-r from-[#F6F6F6]/50 via-[#E49F8C]/50 to-[#CF330A]/50 justify-between "
+                    style={{ padding: '1px' }}
+                >
+                    <div className="flex items-center gap-3 rounded-xl bg-[#101010]/90 w-full px-4 py-4 justify-between">
+                        <div className="flex gap-3">
+                            <div className="bg-[#D97263] text-white rounded-lg w-10 h-10 flex items-center justify-center font-semibold">
+                                PA
+                            </div>
+                            <div className="flex flex-col">
+                                <span className="font-medium text-[#FFFFFF]">
+                                    Paulo Alberto
+                                </span>
+                                <span className="text-xs text-[#6D6D6D]">
+                                    p.alberto@gmail.com
+                                </span>
+                            </div>
+                        </div>
+                        <button>
+                            <MoreHorizontal className="text-[#6D6D6D] cursor-pointer" />
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </>
     );
 }
 
